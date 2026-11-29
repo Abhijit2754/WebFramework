@@ -3,6 +3,7 @@ package pageObjects;
 
 import base.Basepage;
 import base.TestContext;
+import org.jetbrains.annotations.NotNull;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -40,7 +41,7 @@ public class GoogleTestObjectForFirstPage extends Basepage {
         driver.get(testContext.getPropertiesUtility().getValueFromPropertiesFile(arg));
     }
 
-    public void userVerifyTheText(TestContext testContext, String arg0){
+    public void userVerifyTheText(TestContext testContext,String arg0){
         switch (arg0) {
             case "About" :
                 isDisplayedWithTextValidation(testContext,txt_about,"innerText",arg0);

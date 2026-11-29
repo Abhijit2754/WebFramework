@@ -3,6 +3,7 @@ package base;
 import manager.DriverManager;
 import manager.WebPageObjectManager;
 import utility.ActionUtility;
+import utility.ExcelUtility;
 import utility.PropertiesUtility;
 
 import java.io.FileNotFoundException;
@@ -14,6 +15,7 @@ public class TestContext {
     private final ScenarioContext scenarioContext;
     private ActionUtility actionUtility;
     private final PropertiesUtility propertiesUtility;
+    private ExcelUtility excelUtility;
     public static final String filePath ="./src/main/resources/configuration.properties";
 
     public TestContext() throws FileNotFoundException {
@@ -35,11 +37,12 @@ public class TestContext {
         return propertiesUtility;
     }
 
-    public ActionUtility getActionUtility() {
-        return (actionUtility == null) ? new ActionUtility(driverManager.getDriver()): actionUtility;
-    }
+    public WebPageObjectManager getWebPageObjectManager() {return (webPageObjectManager == null) ? webPageObjectManager = new WebPageObjectManager(driverManager.getDriver()): webPageObjectManager;}
 
-    public WebPageObjectManager getWebPageObjectManager() {
-        return (webPageObjectManager == null) ? new WebPageObjectManager(driverManager.getDriver()): webPageObjectManager;
+    public ActionUtility getActionUtility() {return (actionUtility == null) ? actionUtility = new ActionUtility(driverManager.getDriver()): actionUtility;}
+
+    public ExcelUtility getExcelUtility(){
+        String filename = System.getProperty("filename");
+        return (excelUtility == null) ? excelUtility = new ExcelUtility() : excelUtility;
     }
 }
