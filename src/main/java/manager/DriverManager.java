@@ -75,10 +75,7 @@ public class DriverManager {
         EdgeOptions options = new EdgeOptions();
         options.addArguments("--ignore-certificate-errors");
         options.addArguments("--allow-insecure-localhost");
-        options.setExperimentalOption(
-                "excludeSwitches",
-                new String[]{"enable-automation"}
-        );
+        options.setExperimentalOption("excludeSwitches",new String[]{"enable-automation"});
         return createBrowser(options, "EDGE");
     }
 

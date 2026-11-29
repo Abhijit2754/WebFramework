@@ -72,7 +72,7 @@
                      <!-- Cucumber parallel execution -->
                      <properties>
                          <property>
-                             <name>dataproviderthreadcount</name>
+                             <name>threadCount</name>
                              <value>${threadcount}</value>
                          </property>
                      </properties>

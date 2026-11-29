@@ -36,16 +36,10 @@ public class TestContext {
     }
 
     public ActionUtility getActionUtility() {
-        if (actionUtility == null) {
-            actionUtility = new ActionUtility(driverManager.getDriver());
-        }
-        return actionUtility;
+        return (actionUtility == null) ? new ActionUtility(driverManager.getDriver()): actionUtility;
     }
 
     public WebPageObjectManager getWebPageObjectManager() {
-        if (webPageObjectManager == null) {
-            webPageObjectManager = new WebPageObjectManager(driverManager.getDriver());
-        }
-        return webPageObjectManager;
+        return (webPageObjectManager == null) ? new WebPageObjectManager(driverManager.getDriver()): webPageObjectManager;
     }
 }
