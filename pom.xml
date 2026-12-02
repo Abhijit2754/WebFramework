@@ -76,10 +76,8 @@
                              <value>${threadcount}</value>
                          </property>
                      </properties>
-
                  </configuration>
              </plugin>
-
             <!-- Cucumber Reporting Plugin -->
             <plugin>
                 <groupId>net.masterthought</groupId>
@@ -126,7 +124,6 @@
             <version>${cucumber.version}</version>
         </dependency>
 
-        <!-- Source: https://mvnrepository.com/artifact/net.masterthought/cucumber-reporting -->
         <dependency>
             <groupId>net.masterthought</groupId>
             <artifactId>cucumber-reporting</artifactId>
@@ -169,6 +166,12 @@
             <groupId>commons-io</groupId>
             <artifactId>commons-io</artifactId>
             <version>2.16.1</version>
+        </dependency>
+
+        <dependency>
+            <groupId>io.appium</groupId>
+            <artifactId>java-client</artifactId>
+            <version>11.0.0</version>
         </dependency>
 
         <!-- Logging -->

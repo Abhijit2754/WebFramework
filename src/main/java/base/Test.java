@@ -60,9 +60,7 @@ public class Test {
     {
         String str = "Abhijit";
         str.concat("cdcd");
-
         System.out.println(str);
-
         // will print output only Abhijit
     }
 }

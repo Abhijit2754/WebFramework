@@ -1,6 +1,7 @@
 
 package manager;
 
+import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.MutableCapabilities;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -9,6 +10,7 @@ import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.safari.SafariDriver;
 import org.openqa.selenium.safari.SafariOptions;
@@ -17,7 +19,10 @@ import org.slf4j.LoggerFactory;
 
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.time.Duration;
+import java.util.HashMap;
 import java.util.Locale;
+import java.util.Map;
 
 public class DriverManager {
 
@@ -57,6 +62,9 @@ public class DriverManager {
             case "SAFARI":
                 driver = createSafariDriver();
                 break;
+            case "ANDROID":
+                driver = createLocalAndroidDriver();
+                break;
             default:
                 throw new IllegalArgumentException("Unknown browser you mentioned" + driverName);
         }
@@ -68,6 +76,37 @@ public class DriverManager {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--start-maximized");
         return createBrowser(options, "CHROME");
+    }
+
+    private AndroidDriver createLocalAndroidDriver() {
+        AndroidDriver androidDriver = null;
+        try {
+            DesiredCapabilities cap = new DesiredCapabilities();
+            cap.setCapability("platformName", "platformName");
+            cap.setCapability("platformVersion", "platformVersion");
+            cap.setCapability("deviceName", "deviceName");
+            cap.setCapability("udid", "udid");
+            cap.setCapability("automationName", "automationName");
+            cap.setCapability("appPackage", "appPackage");
+            cap.setCapability("appActivity", "appActivity");
+            cap.setCapability("noReset", true);
+            //cap.setCapability("fullReset", true);
+            cap.setCapability("clearSystemFiles", true);
+            cap.setCapability("autoGrantPermissions", true);
+            URL url = new URL("appiumURL");
+            androidDriver = new AndroidDriver(url, cap);
+            androidDriver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
+            Map<String, Object> params = new HashMap<String, Object>() {
+                {
+                    this.put("appPackage", "appPackage"); // defaults to app under test if not provided
+                    this.put("action", "grant"); // defaults to grant if not provided
+                }
+            };
+            androidDriver.executeScript("mobile: changePermissions", params);
+        } catch (Exception e) {
+            logger.error(e.getLocalizedMessage());
+        }
+        return androidDriver;
     }
 
     private WebDriver createEdgeDriver() {
