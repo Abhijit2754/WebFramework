@@ -135,6 +135,7 @@ Feature: Google Pages Automation Scenarios
       | News Today     |
 
 
+
   @GoogleDemoTest
   Scenario Outline: open the browser
     Given User open browser and enter url "googleurl"
