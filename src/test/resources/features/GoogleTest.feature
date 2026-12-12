@@ -1,7 +1,7 @@
 @GoogleTestScenarios
 Feature: Google Pages Automation Scenarios
 
-  @GoogleDemoTest
+  @GoogleDemoTest @GoogleDemoTest1
   Scenario Outline: open the browser
     Given User open browser and enter url "googleurl"
     Then user check the Text "About" on google home page
