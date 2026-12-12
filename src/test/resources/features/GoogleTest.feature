@@ -141,6 +141,7 @@ Feature: Google Pages Automation Scenarios
     And user enter text "News today" in search box on google home page
     Then user click on "<SuggestionText>" text from the suggetion on google home page
 
+
     Examples:
       | SuggestionText |
       | News Today     |
