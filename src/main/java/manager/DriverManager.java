@@ -74,7 +74,7 @@ public class DriverManager {
     private WebDriver createChromeDriver() {
         logger.info("Launching Chrome browser");
         ChromeOptions options = new ChromeOptions();
-        options.addArguments("--start-maximized");
+//        options.addArguments("--start-maximized");
         return createBrowser(options, "CHROME");
     }
 

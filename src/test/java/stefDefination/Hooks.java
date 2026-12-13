@@ -64,5 +64,4 @@ public class Hooks {
         String driverName = System.getProperty("driverName", "CHROME");
         return !driverName.equalsIgnoreCase("noDriver");
     }
-    
 }
