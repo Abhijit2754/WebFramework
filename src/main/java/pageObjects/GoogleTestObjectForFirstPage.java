@@ -5,10 +5,7 @@ import base.Basepage;
 import base.TestContext;
 import org.apache.commons.io.FileUtils;
 import org.jetbrains.annotations.NotNull;
-import org.openqa.selenium.OutputType;
-import org.openqa.selenium.TakesScreenshot;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.slf4j.Logger;
@@ -18,6 +15,8 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.MalformedURLException;
+import java.sql.DriverManager;
+import java.util.List;
 
 public class GoogleTestObjectForFirstPage extends Basepage {
 
@@ -54,6 +53,21 @@ public class GoogleTestObjectForFirstPage extends Basepage {
                 isDisplayed(testContext,txt_about);
                 break;
             case  "Store" :
+
+                System.out.println("Current URL: " + driver.getCurrentUrl());
+
+                List<WebElement> elements = driver.findElements(
+                        By.xpath("//*[normalize-space()='Store']")
+                );
+
+                System.out.println("Store elements found: " + elements.size());
+
+                for (WebElement element : elements) {
+                    System.out.println("Text: " + element.getText());
+                    System.out.println("Displayed: " + element.isDisplayed());
+                    System.out.println("Enabled: " + element.isEnabled());
+                    System.out.println("HTML: " + element.getAttribute("outerHTML"));
+                }
                 isDisplayedWithTextValidation(testContext,txt_store, "innerText",arg0);
                 takeScreenshot(testContext);
                 isDisplayed(testContext,txt_store);
