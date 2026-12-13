@@ -39,7 +39,6 @@ public class Hooks {
         } catch (Exception e) {
             logger.error("Error during scenario cleanup: {}",scenario.getName(),e);
         } finally {
-            // this below line used to close current thread browser
             if (isBrowserExecution()) {
                 testContext.getDriverManager().quitDriver();
             }
