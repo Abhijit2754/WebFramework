@@ -3,7 +3,10 @@ package pageObjects;
 
 import base.Basepage;
 import base.TestContext;
+import org.apache.commons.io.FileUtils;
 import org.jetbrains.annotations.NotNull;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -11,7 +14,9 @@ import org.openqa.selenium.support.PageFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.net.MalformedURLException;
 
 public class GoogleTestObjectForFirstPage extends Basepage {
@@ -41,7 +46,24 @@ public class GoogleTestObjectForFirstPage extends Basepage {
         driver.get(testContext.getPropertiesUtility().getValueFromPropertiesFile(arg));
     }
 
-    public void userVerifyTheText(TestContext testContext,String arg0){
+    public void userVerifyTheText(TestContext testContext,String arg0) throws IOException {
+
+        System.out.println("========== AWS DEBUG ==========");
+        System.out.println("URL: " + driver.getCurrentUrl());
+        System.out.println("TITLE: " + driver.getTitle());
+
+        System.out.println("BODY TEXT:");
+
+        File screenshot = ((TakesScreenshot) driver)
+                .getScreenshotAs(OutputType.FILE);
+
+        FileUtils.copyFile(
+                screenshot,
+                new File("target/aws-google-homepage.png")
+        );
+
+        System.out.println("========== DEBUG END ==========");
+
         switch (arg0) {
             case "About" :
                 isDisplayedWithTextValidation(testContext,txt_about,"innerText",arg0);

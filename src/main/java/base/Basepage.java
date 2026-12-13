@@ -72,12 +72,6 @@ public class Basepage {
 
     protected boolean isDisplayedWithTextValidation(TestContext testContext, WebElement element, String attributeName, String expectedValue) {
         try {
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-
-        try {
             new WebDriverWait(testContext.getDriverManager().getDriver(), Duration.ofSeconds(10)).until(ExpectedConditions.visibilityOf(element));
             String attributeValue = element.getAttribute(attributeName);
             validate(testContext, expectedValue, attributeValue, "validate element's attribute value ");
