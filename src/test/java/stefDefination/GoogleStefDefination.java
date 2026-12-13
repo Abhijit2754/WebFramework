@@ -26,32 +26,32 @@ public class GoogleStefDefination {
     @Given("User open browser and enter url {string}")
     public void userOpenBrowser(String arg) throws FileNotFoundException {
         googleTestObjectForFirstPage.userOpenBrowser(testContext,arg);
-        WebDriver driver = testContext.getDriverManager().getDriver();
-
-        WebDriverWait wait =
-                new WebDriverWait(driver, Duration.ofSeconds(30));
-
-        wait.until(d ->
-                ((JavascriptExecutor) d)
-                        .executeScript("return document.readyState")
-                        .equals("complete")
-        );
-
-        System.out.println("Page ready state: " +
-                ((JavascriptExecutor) driver)
-                        .executeScript("return document.readyState"));
-
-        System.out.println("Body HTML:");
-        System.out.println(
-                ((JavascriptExecutor) driver)
-                        .executeScript("return document.body.innerHTML")
-        );
-
-        System.out.println("Body text:");
-        System.out.println(
-                ((JavascriptExecutor) driver)
-                        .executeScript("return document.body.innerText")
-        );
+//        WebDriver driver = testContext.getDriverManager().getDriver();
+//
+//        WebDriverWait wait =
+//                new WebDriverWait(driver, Duration.ofSeconds(30));
+//
+//        wait.until(d ->
+//                ((JavascriptExecutor) d)
+//                        .executeScript("return document.readyState")
+//                        .equals("complete")
+//        );
+//
+//        System.out.println("Page ready state: " +
+//                ((JavascriptExecutor) driver)
+//                        .executeScript("return document.readyState"));
+//
+//        System.out.println("Body HTML:");
+//        System.out.println(
+//                ((JavascriptExecutor) driver)
+//                        .executeScript("return document.body.innerHTML")
+//        );
+//
+//        System.out.println("Body text:");
+//        System.out.println(
+//                ((JavascriptExecutor) driver)
+//                        .executeScript("return document.body.innerText")
+//        );
     }
 
     @Then("user check the Text {string} on google home page")

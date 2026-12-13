@@ -47,23 +47,6 @@ public class GoogleTestObjectForFirstPage extends Basepage {
     }
 
     public void userVerifyTheText(TestContext testContext,String arg0) throws IOException {
-
-        System.out.println("========== AWS DEBUG ==========");
-        System.out.println("URL: " + driver.getCurrentUrl());
-        System.out.println("TITLE: " + driver.getTitle());
-
-        System.out.println("BODY TEXT:");
-
-        File screenshot = ((TakesScreenshot) driver)
-                .getScreenshotAs(OutputType.FILE);
-
-        FileUtils.copyFile(
-                screenshot,
-                new File("target/aws-google-homepage.png")
-        );
-
-        System.out.println("========== DEBUG END ==========");
-
         switch (arg0) {
             case "About" :
                 isDisplayedWithTextValidation(testContext,txt_about,"innerText",arg0);
