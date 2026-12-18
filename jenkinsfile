@@ -1,0 +1,22 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Execute Cucumber Tests') {
+            steps {
+                bat """
+                    mvn clean test ^
+                    -Dcucumber.filter.tags="@GoogleDemoTest1" ^
+                    -DdriverName="CHROME" ^
+                    -DthreadCount=4  ^
+                """
+            }
+        }
+    }
+
+    post {
+        always {
+        }
+    }
+}

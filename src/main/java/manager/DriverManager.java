@@ -79,7 +79,6 @@ public class DriverManager {
         options.addArguments("--no-sandbox");
         options.addArguments("--disable-dev-shm-usage");
         options.addArguments("--disable-gpu");
-        options.addArguments("--window-size=1920,1080");
         options.addArguments("--lang=en-US");
         Map<String, Object> prefs = new HashMap<>();
         prefs.put("intl.accept_languages", "en-US,en");
